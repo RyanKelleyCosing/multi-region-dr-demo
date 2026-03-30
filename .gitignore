@@ -1,0 +1,31 @@
+# Azure
+.azure/
+*.publishsettings
+
+# PowerShell
+*.ps1xml
+
+# Logs
+*.log
+failover-log.json
+
+# IDE
+.vs/
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+*.pem
+*.key
+secrets/
+
+# Terraform (if used)
+*.tfstate
+*.tfstate.backup
+.terraform/
+
