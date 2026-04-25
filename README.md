@@ -1,4 +1,4 @@
-# 🌍 Multi-Region DR Failover Demo
+# Multi-Region DR Failover Demo
 
 [![Azure](https://img.shields.io/badge/Azure-Multi--Region-blue?logo=microsoft-azure)](.)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -7,16 +7,16 @@
 
 A **disaster recovery demonstration** showcasing multi-region Azure deployment with automated failover. Proves you design for resilience with measurable **RTO** and **RPO** metrics.
 
-> 💡 **Achievement**: 15-minute RTO with automated failover, matching enterprise DR requirements.
+> **Achievement**: 15-minute RTO with automated failover, matching enterprise DR requirements.
 
-## 🎯 What This Project Demonstrates
+## What This Project Demonstrates
 
 - **Multi-region architecture**: Active-passive deployment across regions
 - **Automated failover**: One-click failover with Traffic Manager
 - **Data replication**: Geo-replicated SQL and storage
 - **Measurable SLAs**: Real RTO/RPO metrics tracking
 
-## 🏗️ Architecture
+## Architecture
 
 ```
                               ┌─────────────────┐
@@ -59,16 +59,16 @@ Failover Flow:
 5. RTO/RPO metrics recorded
 ```
 
-## 📊 DR Metrics
+## DR Metrics
 
 | Metric | Target | Achieved |
 |--------|--------|----------|
-| **RTO** (Recovery Time Objective) | < 15 min | ✅ ~12 min |
-| **RPO** (Recovery Point Objective) | < 5 min | ✅ ~1 min |
-| **Failover Automation** | One-click | ✅ Yes |
-| **Data Loss** | Zero | ✅ Near-zero |
+| **RTO** (Recovery Time Objective) | < 15 min | ~12 min |
+| **RPO** (Recovery Point Objective) | < 5 min | ~1 min |
+| **Failover Automation** | One-click | Yes |
+| **Data Loss** | Zero | Near-zero |
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
 - Azure subscription (2 regions)
@@ -109,7 +109,7 @@ az deployment group create \
 ./scripts/failover.ps1 -TargetRegion primary
 ```
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 ├── infra/
@@ -129,7 +129,7 @@ az deployment group create \
 └── README.md
 ```
 
-## 🔄 Failover Process
+## Failover Process
 
 1. **Detection**: Health check fails in primary region
 2. **Decision**: Manual or automated trigger
@@ -138,11 +138,11 @@ az deployment group create \
 5. **Validation**: Health checks pass in secondary
 6. **Communication**: Incident notification sent
 
-## 📝 License
+## License
 
 MIT License - see [LICENSE](LICENSE) for details.
 
 ---
 
-**Built with ❤️ for resilient architecture**
+**Built for resilient architecture**
 
