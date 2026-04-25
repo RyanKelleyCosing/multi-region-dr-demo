@@ -1,0 +1,50 @@
+name: Validate Multi-Region DR Demo
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bicep-validate:
+    name: Bicep Validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Azure CLI
+        uses: azure/cli@v2
+        with:
+          inlineScript: az bicep version
+
+      - name: Bicep Build (Validate)
+        run: |
+          for file in infra/*.bicep; do
+            echo "Validating $file..."
+            az bicep build --file "$file" --stdout > /dev/null
+          done
+
+  psscriptanalyzer:
+    name: PowerShell Script Analyzer
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install PSScriptAnalyzer
+        shell: pwsh
+        run: Install-Module PSScriptAnalyzer -Force -Scope CurrentUser
+
+      - name: Analyze scripts
+        shell: pwsh
+        run: |
+          $results = Invoke-ScriptAnalyzer -Path scripts/ -Recurse -Severity Error,Warning
+          if ($results) {
+            $results | Format-Table -AutoSize
+            exit 1
+          }
+          Write-Information "PSScriptAnalyzer: no issues found." -InformationAction Continue

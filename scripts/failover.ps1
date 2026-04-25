@@ -20,10 +20,15 @@ param(
     [Parameter(Mandatory = $true)]
     [ValidateSet('primary', 'secondary')]
     [string]$TargetRegion,
-    
-    [string]$ResourceGroupPrimary = "rg-dr-demo-primary",
-    [string]$ResourceGroupSecondary = "rg-dr-demo-secondary",
-    [string]$TrafficManagerProfile = "tm-dr-demo"
+
+    [Parameter(Mandatory = $true)]
+    [string]$ResourceGroupPrimary,
+
+    [Parameter(Mandatory = $true)]
+    [string]$ResourceGroupSecondary,
+
+    [Parameter(Mandatory = $true)]
+    [string]$TrafficManagerProfile
 )
 
 # Start timing for RTO measurement
